@@ -19,9 +19,11 @@ export default function FlashcardCompletion({ stats, onRestart, onGoHome, onTake
             <Trophy className="w-10 h-10 text-primary-400" />
           </div>
 
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             <h2 className="text-3xl font-extrabold gradient-text">Deck Completed!</h2>
-            <p className="text-sm text-white/60">You have reviewed all cards in this study set.</p>
+            <p className="text-base font-semibold text-white/90">
+              Would you like to take a Quiz on this topic?
+            </p>
           </div>
 
           {/* Stats Summary */}
@@ -39,8 +41,9 @@ export default function FlashcardCompletion({ stats, onRestart, onGoHome, onTake
             </div>
           </div>
 
-          {/* Prominent Action Buttons: Take Quiz on this Topic vs Home */}
+          {/* Clear Yes/No Options */}
           <div className="space-y-3 pt-2">
+            {/* Yes Option: Generate Quiz */}
             {onTakeQuiz && (
               <PremiumButton
                 variant="primary"
@@ -49,31 +52,32 @@ export default function FlashcardCompletion({ stats, onRestart, onGoHome, onTake
                 loading={isGeneratingQuiz}
                 onClick={onTakeQuiz}
                 icon={Brain}
-                className="w-full text-base font-bold py-3.5 shadow-xl shadow-primary-500/30"
+                className="w-full text-base font-bold py-4 shadow-xl shadow-primary-500/30"
               >
-                Take a Quiz on this Topic
+                Yes, Take a Quiz on this Topic
               </PremiumButton>
             )}
 
+            {/* No Option: Go Home & Restart */}
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <PremiumButton
                 variant="secondary"
                 size="md"
-                className="flex-1"
-                onClick={onRestart}
-                icon={RotateCcw}
+                className="flex-1 py-3"
+                onClick={onGoHome}
+                icon={ArrowLeft}
               >
-                Restart Deck
+                No, Back to Home
               </PremiumButton>
 
               <PremiumButton
                 variant="ghost"
                 size="md"
-                className="flex-1"
-                onClick={onGoHome}
-                icon={ArrowLeft}
+                className="flex-1 py-3"
+                onClick={onRestart}
+                icon={RotateCcw}
               >
-                Back to Home
+                Restart Deck
               </PremiumButton>
             </div>
           </div>

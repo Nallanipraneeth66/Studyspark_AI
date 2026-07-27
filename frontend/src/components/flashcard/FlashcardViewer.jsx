@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router';
 import { CheckCircle2, BookmarkPlus, Layers, ArrowLeft } from 'lucide-react';
 import { useFlashcards } from '../../hooks/useFlashcards.js';
@@ -18,12 +18,26 @@ export default function FlashcardViewer({ data }) {
   const navigate = useNavigate();
   const { studyConfig, saveQuiz } = useStudy();
   const quizApi = useApi(generateQuiz);
+  const [showCompletion, setShowCompletion] = useState(false);
 
   const {
     currentCard, currentIndex, isFlipped, totalCards, progress, stats,
     isFirst, isLast, isKnown, isReview,
     next, prev, flip, markKnown, markReview, shuffle, restart,
   } = useFlashcards(data.flashcards);
+
+  const handleNextClick = () => {
+    if (isLast) {
+      setShowCompletion(true);
+    } else {
+      next();
+    }
+  };
+
+  const handleRestartDeck = () => {
+    setShowCompletion(false);
+    restart();
+  };
 
   // Keyboard navigation shortcuts
   useEffect(() => {
@@ -35,7 +49,7 @@ export default function FlashcardViewer({ data }) {
           prev();
           break;
         case 'ArrowRight':
-          next();
+          handleNextClick();
           break;
         case ' ':
         case 'Enter':
@@ -54,7 +68,7 @@ export default function FlashcardViewer({ data }) {
     }
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [prev, next, flip, markKnown, markReview]);
+  }, [prev, isLast, flip, markKnown, markReview, next]);
 
   const handleTakeQuizOnTopic = async () => {
     const topicToUse = studyConfig?.topic || data.title || 'Study Topic';
@@ -68,7 +82,7 @@ export default function FlashcardViewer({ data }) {
     }
   };
 
-  const isSessionComplete = stats.known + stats.review === totalCards && totalCards > 0;
+  const isSessionComplete = showCompletion || (stats.known + stats.review === totalCards && totalCards > 0);
 
   if (quizApi.isLoading) {
     return (
@@ -78,11 +92,11 @@ export default function FlashcardViewer({ data }) {
     );
   }
 
-  if (isSessionComplete && isLast) {
+  if (isSessionComplete) {
     return (
       <FlashcardCompletion
         stats={stats}
-        onRestart={restart}
+        onRestart={handleRestartDeck}
         onGoHome={() => navigate('/')}
         onTakeQuiz={handleTakeQuizOnTopic}
         isGeneratingQuiz={quizApi.isLoading}
@@ -97,7 +111,7 @@ export default function FlashcardViewer({ data }) {
         <PremiumButton
           variant="glass"
           size="md"
-          className="px-5 py-2.5 font-bold text-sm text-white hover:text-white border-white/20 hover:border-primary-400/50 shadow-md"
+          className="px-5 py-2.5 font-bold text-sm text-white hover:text-white border-white/20 hover:border-primary-400/50 shadow-md shrink-0"
           onClick={() => navigate('/')}
           icon={ArrowLeft}
         >
@@ -129,7 +143,7 @@ export default function FlashcardViewer({ data }) {
 
       {/* Deck Title */}
       <div className="w-full text-left space-y-1">
-        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight gradient-text">{data.title}</h1>
+        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight gradient-text break-words">{data.title}</h1>
       </div>
 
       {/* Progress Bar */}
@@ -147,11 +161,12 @@ export default function FlashcardViewer({ data }) {
       {/* Action Controls */}
       <FlashcardControls
         onPrev={prev}
-        onNext={next}
+        onNext={handleNextClick}
         onMarkKnown={markKnown}
         onMarkReview={markReview}
         onShuffle={shuffle}
         onRestart={restart}
+        onTakeQuiz={handleTakeQuizOnTopic}
         isFirst={isFirst}
         isLast={isLast}
         isKnown={isKnown}

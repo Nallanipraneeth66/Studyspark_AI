@@ -1,8 +1,8 @@
-import { ChevronLeft, ChevronRight, Check, BookmarkPlus, Shuffle, RotateCcw } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Check, BookmarkPlus, Shuffle, RotateCcw, Brain } from 'lucide-react';
 import PremiumButton from '../ui/PremiumButton.jsx';
 
 export default function FlashcardControls({
-  onPrev, onNext, onMarkKnown, onMarkReview, onShuffle, onRestart,
+  onPrev, onNext, onMarkKnown, onMarkReview, onShuffle, onRestart, onTakeQuiz,
   isFirst, isLast, isKnown, isReview,
 }) {
   return (
@@ -20,15 +20,15 @@ export default function FlashcardControls({
           Previous
         </PremiumButton>
 
+        {/* On last card, button triggers Finish & Quiz completion screen! */}
         <PremiumButton
           variant="primary"
           size="md"
           className="flex-1 text-sm sm:text-base font-bold py-3.5 shadow-lg shadow-primary-500/25"
           onClick={onNext}
-          disabled={isLast}
-          icon={ChevronRight}
+          icon={isLast ? Brain : ChevronRight}
         >
-          Next Card
+          {isLast ? 'Finish & Take Quiz' : 'Next Card'}
         </PremiumButton>
       </div>
 
@@ -51,6 +51,17 @@ export default function FlashcardControls({
         >
           {isReview ? 'Review ✓' : 'Review Later'}
         </PremiumButton>
+
+        {onTakeQuiz && (
+          <PremiumButton
+            variant="secondary"
+            size="sm"
+            onClick={onTakeQuiz}
+            icon={Brain}
+          >
+            Take Quiz Now
+          </PremiumButton>
+        )}
 
         <PremiumButton
           variant="secondary"
