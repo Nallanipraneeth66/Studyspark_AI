@@ -73,15 +73,15 @@ export default function HomePage() {
 
   return (
     <PageTransition>
-      <div className="w-full min-h-[calc(100vh-64px)] flex flex-col items-center px-4 sm:px-6">
-        <div className="w-full max-w-[1050px] mx-auto flex flex-col items-center">
+      <div className="w-full min-h-[calc(100vh-64px)] flex flex-col items-center justify-center px-4 sm:px-6">
+        <div className="w-full max-w-[1050px] mx-auto flex flex-col items-center justify-center">
 
           {/* 1. Hero Section */}
           <motion.div
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4 }}
-            className="text-center w-full pt-[70px] sm:pt-[80px] space-y-4"
+            className="text-center w-full pt-[70px] sm:pt-[80px] flex flex-col items-center justify-center space-y-4"
           >
             {/* Small Badge */}
             <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full glass-pill text-xs font-bold text-primary-300 border border-primary-500/30 whitespace-nowrap shadow-sm">
@@ -90,13 +90,13 @@ export default function HomePage() {
             </div>
 
             {/* Main Heading: Desktop 56px, Tablet 44px, Mobile 36px */}
-            <h1 className="text-[36px] sm:text-[44px] lg:text-[56px] font-black tracking-tight leading-tight">
+            <h1 className="text-[36px] sm:text-[44px] lg:text-[56px] font-black tracking-tight leading-tight text-center">
               <span className="gradient-text">StudySpark</span>
               <span className="text-white"> AI</span>
             </h1>
 
-            {/* Subtitle: "Transform your notes into AI-powered flashcards and quizzes for smarter learning." */}
-            <p className="text-base sm:text-lg text-white/70 max-w-[840px] mx-auto leading-relaxed font-normal">
+            {/* Subtitle centered on middle of screen */}
+            <p className="text-base sm:text-lg text-white/70 max-w-[840px] w-full mx-auto text-center leading-relaxed font-normal">
               Transform your notes into AI-powered flashcards and quizzes for smarter learning.
             </p>
           </motion.div>
@@ -234,18 +234,18 @@ export default function HomePage() {
             )}
           </motion.div>
 
-          {/* 3. Feature Section Header & Grid */}
+          {/* 3. Feature Section Header & Grid (Centered on middle of screen) */}
           <motion.div
             initial={{ opacity: 0, y: 25 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.3 }}
-            className="w-full max-w-[920px] mx-auto mt-[100px] mb-24"
+            className="w-full max-w-[920px] mx-auto mt-[100px] mb-24 flex flex-col items-center justify-center text-center"
           >
-            <div className="text-center mb-10 space-y-2">
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+            <div className="text-center mb-10 space-y-2 flex flex-col items-center justify-center">
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight text-center">
                 Everything You Need to Learn Smarter
               </h2>
-              <p className="text-sm sm:text-base text-white/60 max-w-xl mx-auto font-normal leading-relaxed">
+              <p className="text-sm sm:text-base text-white/60 max-w-xl w-full mx-auto text-center font-normal leading-relaxed">
                 Create flashcards, practice quizzes, and improve your understanding with AI-powered learning.
               </p>
             </div>
