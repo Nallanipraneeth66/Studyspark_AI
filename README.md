@@ -135,7 +135,7 @@ Open your browser at **`http://localhost:5173`**.
 
 ---
 
-## 📡 API Endpoints
+##  API Endpoints
 
 ### `POST /api/generate-flashcards`
 Generates a set of study flashcards from notes or topic.
@@ -153,14 +153,23 @@ Generates a set of study flashcards from notes or topic.
 Generates a multiple-choice quiz with explanations.
 
 ---
+## Application Preview
+<img width="2560" height="1344" alt="Screenshot 2026-07-27 184832" src="https://github.com/user-attachments/assets/bf29438b-1b45-4c62-a5ed-7edff0ea4a1d" />
+<img width="2560" height="1314" alt="Screenshot 2026-07-27 185051" src="https://github.com/user-attachments/assets/7860733f-b846-456b-b251-148016f20f02" />
+<img width="2560" height="1299" alt="Screenshot 2026-07-27 185135" src="https://github.com/user-attachments/assets/87a637ef-6942-4bd0-b7a4-2145847911ce" />
+<img width="2560" height="1318" alt="Screenshot 2026-07-27 185247" src="https://github.com/user-attachments/assets/4e02e940-6a67-422e-8412-504c7e95805f" />
+<img width="2560" height="1336" alt="Screenshot 2026-07-27 185427" src="https://github.com/user-attachments/assets/8bd79f29-e001-4b0a-8a8a-7d1e61c8906e" />
+<img width="2560" height="1307" alt="Screenshot 2026-07-27 190947" src="https://github.com/user-attachments/assets/ebfaddc4-db3d-48f5-b225-efd1c216a16f" />
+
+---
 
 ##  Production Deployment
 
-### Frontend (Vercel / Netlify)
+### Frontend (Vercel)
 1. Build: `cd frontend && npm run build`
 2. Deploy the `dist/` directory.
 
-### Backend (Render / Railway)
+### Backend (Render)
 1. Deploy `backend/` directory.
 2. Set environment variable `GEMINI_API_KEY` on your hosting provider.
 
