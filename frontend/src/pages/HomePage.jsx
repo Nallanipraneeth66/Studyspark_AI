@@ -89,8 +89,8 @@ export default function HomePage() {
               <span>AI STUDY PLATFORM</span>
             </div>
 
-            {/* Main Heading: Desktop 56px, Tablet 44px, Mobile 36px */}
-            <h1 className="text-[36px] sm:text-[44px] lg:text-[56px] font-black tracking-tight leading-tight text-center">
+            {/* Main Heading */}
+            <h1 className="text-[36px] sm:text-[44px] lg:text-[54px] font-black tracking-tight leading-tight text-center">
               <span className="gradient-text">StudySpark</span>
               <span className="text-white"> AI</span>
             </h1>
@@ -116,7 +116,7 @@ export default function HomePage() {
             ) : error ? (
               <ErrorDisplay message={error} onRetry={handleRetry} />
             ) : (
-              <GlassCard variant="strong" className="p-7 sm:p-10 pb-8 sm:pb-10 space-y-8 shadow-2xl border-white/20">
+              <GlassCard variant="strong" className="p-7 sm:p-10 pb-8 sm:pb-10 space-y-8 shadow-2xl border-white/20 rounded-3xl">
                 {/* Notes Textarea & Aligned Header Row */}
                 <div className="space-y-2.5 w-full">
                   <div className="flex items-center justify-between w-full px-0.5">
@@ -135,7 +135,7 @@ export default function HomePage() {
                     onChange={(e) => setTopic(e.target.value)}
                     placeholder="Paste your study notes or enter a topic like 'React Hooks'..."
                     maxLength={5000}
-                    className="w-full h-[130px] sm:h-[180px] glass-input px-4 py-3.5 text-sm sm:text-base placeholder-white/30 resize-none font-sans leading-relaxed"
+                    className="w-full h-[130px] sm:h-[170px] glass-input px-4 py-3.5 text-sm sm:text-base placeholder-white/30 resize-none font-sans leading-relaxed"
                   />
                 </div>
 
@@ -154,7 +154,7 @@ export default function HomePage() {
                   ))}
                 </div>
 
-                {/* Settings Section (Labels: Choose Difficulty & Quiz Length) */}
+                {/* Settings Section (Spacious layout with wide 100% selectable pill buttons) */}
                 <div className="space-y-7 pt-4 border-t border-white/10">
                   {/* Choose Difficulty */}
                   <div className="space-y-3">
@@ -168,7 +168,7 @@ export default function HomePage() {
                           key={d.value}
                           type="button"
                           onClick={() => setDifficulty(d.value)}
-                          className={`py-3 px-4 rounded-xl text-sm sm:text-base font-bold transition-all cursor-pointer text-center ${
+                          className={`py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer text-center select-none ${
                             difficulty === d.value
                               ? 'bg-gradient-to-r from-primary-500 to-purple-600 text-white shadow-md shadow-purple-500/25 scale-[1.02]'
                               : 'text-white/60 hover:text-white hover:bg-white/10'
@@ -192,7 +192,7 @@ export default function HomePage() {
                           key={c}
                           type="button"
                           onClick={() => setCount(c)}
-                          className={`py-3 px-3 rounded-xl text-sm sm:text-base font-bold transition-all cursor-pointer text-center ${
+                          className={`py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer text-center select-none ${
                             count === c
                               ? 'bg-gradient-to-r from-accent-500 to-primary-600 text-white shadow-md shadow-accent-500/25 scale-[1.02]'
                               : 'text-white/60 hover:text-white hover:bg-white/10'
@@ -211,7 +211,7 @@ export default function HomePage() {
                     variant="primary"
                     size="lg"
                     fullWidth
-                    className="flex-1 text-sm sm:text-base py-3.5 font-bold shadow-lg shadow-primary-500/25"
+                    className="flex-1 text-sm sm:text-base py-3 font-bold shadow-lg shadow-primary-500/25"
                     onClick={() => handleGenerate('flashcards')}
                     disabled={!topic.trim()}
                     icon={BookOpen}
@@ -222,7 +222,7 @@ export default function HomePage() {
                     variant="secondary"
                     size="lg"
                     fullWidth
-                    className="flex-1 text-sm sm:text-base py-3.5 font-bold"
+                    className="flex-1 text-sm sm:text-base py-3 font-bold"
                     onClick={() => handleGenerate('quiz')}
                     disabled={!topic.trim()}
                     icon={Brain}
@@ -234,7 +234,7 @@ export default function HomePage() {
             )}
           </motion.div>
 
-          {/* 3. Feature Section Header & Grid (Centered on middle of screen) */}
+          {/* 3. Feature Section Header & Grid */}
           <motion.div
             initial={{ opacity: 0, y: 25 }}
             animate={{ opacity: 1, y: 0 }}
