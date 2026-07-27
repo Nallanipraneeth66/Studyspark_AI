@@ -14,9 +14,9 @@ import ErrorDisplay from '../components/ui/ErrorDisplay.jsx';
 import PageTransition from '../components/ui/PageTransition.jsx';
 
 const DIFFICULTIES = [
-  { value: 'easy', label: 'Easy' },
-  { value: 'medium', label: 'Medium' },
-  { value: 'hard', label: 'Hard' },
+  { value: 'easy', label: 'Beginner' },
+  { value: 'medium', label: 'Intermediate' },
+  { value: 'hard', label: 'Advanced' },
 ];
 
 const COUNTS = [5, 10, 15, 20];
@@ -95,9 +95,9 @@ export default function HomePage() {
               <span className="text-white"> AI</span>
             </h1>
 
-            {/* Subtitle matching the exact 840px width of the study notes workspace box */}
+            {/* Subtitle: "Transform your notes into AI-powered flashcards and quizzes for smarter learning." */}
             <p className="text-base sm:text-lg text-white/70 max-w-[840px] mx-auto leading-relaxed font-normal">
-              Transform your notes into interactive 3D flashcards and multiple-choice quizzes with live analytics.
+              Transform your notes into AI-powered flashcards and quizzes for smarter learning.
             </p>
           </motion.div>
 
@@ -117,9 +117,9 @@ export default function HomePage() {
               <ErrorDisplay message={error} onRetry={handleRetry} />
             ) : (
               <GlassCard variant="strong" className="p-7 sm:p-10 pb-8 sm:pb-10 space-y-8 shadow-2xl border-white/20">
-                {/* Notes Textarea */}
-                <div className="space-y-2.5">
-                  <div className="flex items-center justify-between gap-2">
+                {/* Notes Textarea & Aligned Header Row */}
+                <div className="space-y-2.5 w-full">
+                  <div className="flex items-center justify-between w-full px-0.5">
                     <label htmlFor="topic" className="flex items-center gap-2 text-sm sm:text-base font-bold text-white/90">
                       <BookOpen className="w-4.5 h-4.5 text-primary-400 shrink-0" />
                       <span>Study Notes or Topic</span>
@@ -154,13 +154,13 @@ export default function HomePage() {
                   ))}
                 </div>
 
-                {/* Settings Section (Spacious layout with wide selector buttons) */}
+                {/* Settings Section (Labels: Choose Difficulty & Quiz Length) */}
                 <div className="space-y-7 pt-4 border-t border-white/10">
-                  {/* Difficulty Level */}
+                  {/* Choose Difficulty */}
                   <div className="space-y-3">
                     <label className="flex items-center gap-2 text-xs sm:text-sm font-bold uppercase tracking-wider text-white/80">
                       <SlidersHorizontal className="w-4 h-4 text-purple-400 shrink-0" />
-                      <span>Difficulty Level</span>
+                      <span>Choose Difficulty</span>
                     </label>
                     <div className="grid grid-cols-3 gap-3 p-2 rounded-2xl glass border border-white/15">
                       {DIFFICULTIES.map((d) => (
@@ -180,11 +180,11 @@ export default function HomePage() {
                     </div>
                   </div>
 
-                  {/* Number of Questions */}
+                  {/* Quiz Length */}
                   <div className="space-y-3">
                     <label className="flex items-center gap-2 text-xs sm:text-sm font-bold uppercase tracking-wider text-white/80">
                       <Layers className="w-4 h-4 text-accent-400 shrink-0" />
-                      <span>Number of Questions</span>
+                      <span>Quiz Length</span>
                     </label>
                     <div className="grid grid-cols-4 gap-3 p-2 rounded-2xl glass border border-white/15">
                       {COUNTS.map((c) => (
@@ -205,7 +205,7 @@ export default function HomePage() {
                   </div>
                 </div>
 
-                {/* Action Buttons */}
+                {/* Action Buttons: Create Flashcards & Create Quiz */}
                 <div className="flex flex-col sm:flex-row gap-4 pt-4 border-t border-white/10">
                   <PremiumButton
                     variant="primary"
@@ -216,7 +216,7 @@ export default function HomePage() {
                     disabled={!topic.trim()}
                     icon={BookOpen}
                   >
-                    Generate Flashcards
+                    Create Flashcards
                   </PremiumButton>
                   <PremiumButton
                     variant="secondary"
@@ -227,7 +227,7 @@ export default function HomePage() {
                     disabled={!topic.trim()}
                     icon={Brain}
                   >
-                    Generate Quiz
+                    Create Quiz
                   </PremiumButton>
                 </div>
               </GlassCard>
@@ -243,10 +243,10 @@ export default function HomePage() {
           >
             <div className="text-center mb-10 space-y-2">
               <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-                Everything You Need to Master Any Subject
+                Everything You Need to Learn Smarter
               </h2>
               <p className="text-sm sm:text-base text-white/60 max-w-xl mx-auto font-normal leading-relaxed">
-                Powerful AI tools designed for active recall, self-testing, and long-term retention.
+                Create flashcards, practice quizzes, and improve your understanding with AI-powered learning.
               </p>
             </div>
             <FeatureCard />
