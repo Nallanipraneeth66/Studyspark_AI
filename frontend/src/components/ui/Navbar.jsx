@@ -20,55 +20,53 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 w-full h-[64px] px-4 backdrop-blur-xl bg-[#040612]/80 border-b border-white/10 flex items-center shadow-lg">
-        <div className="max-w-[1100px] w-full mx-auto flex items-center justify-between">
-          {/* Brand Logo */}
-          <div
-            onClick={() => navigate('/')}
-            className="flex items-center gap-2.5 cursor-pointer group select-none"
+      <header className="sticky top-0 z-40 w-full h-[64px] px-6 sm:px-10 backdrop-blur-xl bg-[#040612]/90 border-b border-white/10 flex items-center justify-between shadow-lg">
+        {/* Brand Logo - Far Left */}
+        <div
+          onClick={() => navigate('/')}
+          className="flex items-center gap-2.5 cursor-pointer group select-none"
+        >
+          <div className="p-2 rounded-xl bg-gradient-to-tr from-primary-500 to-purple-600 shadow-md shadow-primary-500/20 group-hover:scale-105 transition-transform">
+            <Sparkles className="w-4 h-4 text-white" />
+          </div>
+          <div className="flex items-center gap-2">
+            <span className="text-lg sm:text-xl font-extrabold tracking-tight">
+              <span className="gradient-text">StudySpark</span>
+              <span className="text-white"> AI</span>
+            </span>
+            <span className="hidden sm:inline-block px-2 py-0.5 rounded-full text-[10px] font-bold bg-primary-500/15 text-primary-300 border border-primary-500/25">
+              PRO
+            </span>
+          </div>
+        </div>
+
+        {/* Action Controls - Far Right */}
+        <div className="flex items-center gap-3">
+          {location.pathname !== '/' && (
+            <PremiumButton variant="ghost" size="sm" onClick={() => navigate('/')}>
+              New Study
+            </PremiumButton>
+          )}
+
+          {/* Quick Mute Button */}
+          <button
+            onClick={handleToggleMute}
+            className={`p-2.5 rounded-full glass hover:bg-white/15 transition-all cursor-pointer ${
+              isMuted ? 'text-red-400 bg-red-500/10 border-red-500/30' : 'text-white/80 hover:text-white'
+            }`}
+            title={isMuted ? 'Unmute Sound' : 'Mute Sound'}
           >
-            <div className="p-2 rounded-xl bg-gradient-to-tr from-primary-500 to-purple-600 shadow-md shadow-primary-500/20 group-hover:scale-105 transition-transform">
-              <Sparkles className="w-4 h-4 text-white" />
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="text-lg font-extrabold tracking-tight">
-                <span className="gradient-text">StudySpark</span>
-                <span className="text-white"> AI</span>
-              </span>
-              <span className="hidden sm:inline-block px-2 py-0.5 rounded-full text-[10px] font-bold bg-primary-500/15 text-primary-300 border border-primary-500/25">
-                PRO
-              </span>
-            </div>
-          </div>
+            {isMuted ? <VolumeX className="w-4.5 h-4.5" /> : <Volume2 className="w-4.5 h-4.5" />}
+          </button>
 
-          {/* Action Navigation */}
-          <div className="flex items-center gap-2.5">
-            {location.pathname !== '/' && (
-              <PremiumButton variant="ghost" size="sm" onClick={() => navigate('/')}>
-                New Study
-              </PremiumButton>
-            )}
-
-            {/* Quick Mute Button */}
-            <button
-              onClick={handleToggleMute}
-              className={`p-2 rounded-full glass hover:bg-white/15 transition-all cursor-pointer ${
-                isMuted ? 'text-red-400 bg-red-500/10 border-red-500/30' : 'text-white/80 hover:text-white'
-              }`}
-              title={isMuted ? 'Unmute Sound' : 'Mute Sound'}
-            >
-              {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
-            </button>
-
-            {/* Settings Trigger */}
-            <button
-              onClick={() => setIsSettingsOpen(true)}
-              className="p-2 rounded-full glass hover:bg-white/15 text-white/80 hover:text-white transition-all cursor-pointer"
-              title="Settings"
-            >
-              <Sliders className="w-4 h-4" />
-            </button>
-          </div>
+          {/* Settings Trigger */}
+          <button
+            onClick={() => setIsSettingsOpen(true)}
+            className="p-2.5 rounded-full glass hover:bg-white/15 text-white/80 hover:text-white transition-all cursor-pointer"
+            title="Settings"
+          >
+            <Sliders className="w-4.5 h-4.5" />
+          </button>
         </div>
       </header>
 

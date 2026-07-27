@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import { motion } from 'motion/react';
-import { BookOpen, Brain, Sparkles } from 'lucide-react';
+import { BookOpen, Brain, Sparkles, SlidersHorizontal, Layers } from 'lucide-react';
 import { useStudy } from '../context/StudyContext.jsx';
 import { useApi } from '../hooks/useApi.js';
 import { generateFlashcards, generateQuiz } from '../services/api.js';
@@ -74,17 +74,17 @@ export default function HomePage() {
   return (
     <PageTransition>
       <div className="w-full min-h-[calc(100vh-64px)] flex flex-col items-center px-4 sm:px-6">
-        <div className="w-full max-w-[1000px] mx-auto flex flex-col items-center">
+        <div className="w-full max-w-[1050px] mx-auto flex flex-col items-center">
 
           {/* 1. Hero Section (Padding top 80px, compact) */}
           <motion.div
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4 }}
-            className="text-center w-full pt-[80px] space-y-4"
+            className="text-center w-full pt-[70px] sm:pt-[80px] space-y-4"
           >
             {/* Small Badge */}
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full glass-pill text-xs font-bold text-primary-300 border border-primary-500/30 whitespace-nowrap shadow-sm">
+            <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full glass-pill text-xs font-bold text-primary-300 border border-primary-500/30 whitespace-nowrap shadow-sm">
               <Sparkles className="w-3.5 h-3.5 text-primary-400 shrink-0" />
               <span>AI STUDY PLATFORM</span>
             </div>
@@ -95,18 +95,18 @@ export default function HomePage() {
               <span className="text-white"> AI</span>
             </h1>
 
-            {/* Subtitle max-width 650px */}
-            <p className="text-base sm:text-lg text-white/60 max-w-[650px] mx-auto leading-relaxed font-normal">
+            {/* Subtitle aligned to workspace box width */}
+            <p className="text-base sm:text-lg text-white/70 max-w-[760px] mx-auto leading-relaxed font-normal">
               Transform your notes into interactive 3D flashcards and multiple-choice quizzes with live analytics.
             </p>
           </motion.div>
 
-          {/* 2. Separate AI Workspace Section Glass Card */}
+          {/* 2. Separate AI Workspace Section Glass Card (Expanded width max-w-[840px]) */}
           <motion.div
             initial={{ opacity: 0, y: 25 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, delay: 0.15 }}
-            className="w-full max-w-[760px] mx-auto mt-12 sm:mt-16"
+            className="w-full max-w-[840px] mx-auto mt-10 sm:mt-14"
           >
             {isLoading ? (
               <LoadingSpinner
@@ -116,15 +116,15 @@ export default function HomePage() {
             ) : error ? (
               <ErrorDisplay message={error} onRetry={handleRetry} />
             ) : (
-              <GlassCard variant="strong" className="p-6 sm:p-9 pb-8 sm:pb-10 space-y-7 shadow-2xl border-white/20">
-                {/* Notes Textarea (Desktop 180px height, Mobile 120px) */}
-                <div className="space-y-2">
+              <GlassCard variant="strong" className="p-7 sm:p-10 pb-8 sm:pb-10 space-y-8 shadow-2xl border-white/20">
+                {/* Notes Textarea */}
+                <div className="space-y-2.5">
                   <div className="flex items-center justify-between gap-2">
-                    <label htmlFor="topic" className="flex items-center gap-2 text-sm font-bold text-white/90">
-                      <BookOpen className="w-4 h-4 text-primary-400 shrink-0" />
+                    <label htmlFor="topic" className="flex items-center gap-2 text-sm sm:text-base font-bold text-white/90">
+                      <BookOpen className="w-4.5 h-4.5 text-primary-400 shrink-0" />
                       <span>Study Notes or Topic</span>
                     </label>
-                    <span className="px-2 py-0.5 rounded bg-white/10 text-white/50 text-[11px] font-mono shadow-inner shrink-0">
+                    <span className="px-2.5 py-1 rounded-lg bg-white/10 text-white/60 text-xs font-mono shadow-inner shrink-0">
                       {topic.length}/5000
                     </span>
                   </div>
@@ -135,12 +135,12 @@ export default function HomePage() {
                     onChange={(e) => setTopic(e.target.value)}
                     placeholder="Paste your study notes or enter a topic like 'React Hooks'..."
                     maxLength={5000}
-                    className="w-full h-[120px] sm:h-[180px] glass-input px-4 py-3.5 text-sm sm:text-base placeholder-white/30 resize-none font-sans leading-relaxed"
+                    className="w-full h-[130px] sm:h-[180px] glass-input px-4 py-3.5 text-sm sm:text-base placeholder-white/30 resize-none font-sans leading-relaxed"
                   />
                 </div>
 
                 {/* Example Topic Chips */}
-                <div className="flex flex-wrap items-center gap-2 pt-1 border-t border-white/10">
+                <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-white/10">
                   <span className="text-xs text-white/40 font-medium mr-1">Examples:</span>
                   {SAMPLE_TOPICS.map((sample) => (
                     <button
@@ -154,22 +154,23 @@ export default function HomePage() {
                   ))}
                 </div>
 
-                {/* Settings Section (Labels on separate rows with clean margins) */}
-                <div className="space-y-6 pt-3 border-t border-white/10">
+                {/* Settings Section (Spacious layout with wide selector buttons) */}
+                <div className="space-y-7 pt-4 border-t border-white/10">
                   {/* Difficulty Level */}
-                  <div className="space-y-2.5">
-                    <label className="block text-xs font-bold uppercase tracking-wider text-white/70">
-                      Difficulty Level
+                  <div className="space-y-3">
+                    <label className="flex items-center gap-2 text-xs sm:text-sm font-bold uppercase tracking-wider text-white/80">
+                      <SlidersHorizontal className="w-4 h-4 text-purple-400 shrink-0" />
+                      <span>Difficulty Level</span>
                     </label>
-                    <div className="grid grid-cols-3 gap-2 p-1.5 rounded-2xl glass border border-white/15">
+                    <div className="grid grid-cols-3 gap-3 p-2 rounded-2xl glass border border-white/15">
                       {DIFFICULTIES.map((d) => (
                         <button
                           key={d.value}
                           type="button"
                           onClick={() => setDifficulty(d.value)}
-                          className={`py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer text-center ${
+                          className={`py-3 px-4 rounded-xl text-sm sm:text-base font-bold transition-all cursor-pointer text-center ${
                             difficulty === d.value
-                              ? 'bg-gradient-to-r from-primary-500 to-purple-600 text-white shadow-md'
+                              ? 'bg-gradient-to-r from-primary-500 to-purple-600 text-white shadow-md shadow-purple-500/25 scale-[1.02]'
                               : 'text-white/60 hover:text-white hover:bg-white/10'
                           }`}
                         >
@@ -180,19 +181,20 @@ export default function HomePage() {
                   </div>
 
                   {/* Number of Questions */}
-                  <div className="space-y-2.5">
-                    <label className="block text-xs font-bold uppercase tracking-wider text-white/70">
-                      Number of Questions
+                  <div className="space-y-3">
+                    <label className="flex items-center gap-2 text-xs sm:text-sm font-bold uppercase tracking-wider text-white/80">
+                      <Layers className="w-4 h-4 text-accent-400 shrink-0" />
+                      <span>Number of Questions</span>
                     </label>
-                    <div className="grid grid-cols-4 gap-2 p-1.5 rounded-2xl glass border border-white/15">
+                    <div className="grid grid-cols-4 gap-3 p-2 rounded-2xl glass border border-white/15">
                       {COUNTS.map((c) => (
                         <button
                           key={c}
                           type="button"
                           onClick={() => setCount(c)}
-                          className={`py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer text-center ${
+                          className={`py-3 px-3 rounded-xl text-sm sm:text-base font-bold transition-all cursor-pointer text-center ${
                             count === c
-                              ? 'bg-gradient-to-r from-accent-500 to-primary-600 text-white shadow-md'
+                              ? 'bg-gradient-to-r from-accent-500 to-primary-600 text-white shadow-md shadow-accent-500/25 scale-[1.02]'
                               : 'text-white/60 hover:text-white hover:bg-white/10'
                           }`}
                         >
@@ -237,13 +239,13 @@ export default function HomePage() {
             initial={{ opacity: 0, y: 25 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.3 }}
-            className="w-full max-w-[900px] mx-auto mt-[100px] mb-24"
+            className="w-full max-w-[920px] mx-auto mt-[100px] mb-24"
           >
             <div className="text-center mb-8 space-y-2">
               <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
                 Everything You Need to Master Any Subject
               </h2>
-              <p className="text-sm text-white/50 max-w-lg mx-auto font-normal">
+              <p className="text-sm sm:text-base text-white/50 max-w-lg mx-auto font-normal">
                 Engineered for maximum retention and effortless study workflows.
               </p>
             </div>
