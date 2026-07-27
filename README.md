@@ -1,4 +1,4 @@
-# StudySpark AI ✨
+# StudySpark AI 
 
 An Apple-inspired, startup-grade AI learning application that transforms raw notes and topics into interactive 3D flashcards and multiple-choice quizzes with live analytics, response timing, and audio feedback. Built with React 19, Vite, Tailwind CSS v4, Express, and Google Gemini API.
 
@@ -6,16 +6,16 @@ An Apple-inspired, startup-grade AI learning application that transforms raw not
 
 ---
 
-## 🌟 Key Features
+##  Key Features
 
-### 🃏 3D Flashcards Learning Module
+###  3D Flashcards Learning Module
 - **Liquid Glass 3D Flip Animation:** Smooth 180° card flip transition.
 - **Active Recall Tracking:** Mark cards as **Known** or **Review Later**.
 - **Keyboard Navigation:** Use `←` `→` keys to navigate, `Space` / `Enter` to flip, `K` for Known, `R` for Review.
 - **Deck Controls:** Shuffle cards, restart session, and track completion progress.
 - **Session Celebration:** Confetti burst and stats summary upon finishing a deck.
 
-### 🎯 Quiz & Analytics Module
+###  Quiz & Analytics Module
 - **Live Timer & Response Analytics:** Tracks total time (`MM:SS`) and average response time per question.
 - **Interactive Quiz Options:** Apple glass pill buttons with option letters (A, B, C, D), hover scale, and glow effects.
 - **Immediate Explanations:** Slide-down AI explanations after every answer.
@@ -23,7 +23,7 @@ An Apple-inspired, startup-grade AI learning application that transforms raw not
 - **Report Download:** Export complete quiz performance summary as a text report (`.txt`).
 - **Targeted Practice:** Retry only incorrect questions with one click.
 
-### 🎨 Apple HIG & iOS 26 Design System
+###  Apple HIG & iOS 26 Design System
 - **Liquid Glassmorphism:** Deep navy backgrounds (`#050816`), frosted glass containers (`backdrop-filter: blur(20px)`), and subtle ambient glows.
 - **Floating Animated Orbs:** 60 FPS organic ambient gradient movement.
 - **Web Audio API Sound Engine:** Zero-dependency audio synthesis for soft Apple-style chimes on clicks, flips, and completion.
@@ -31,7 +31,7 @@ An Apple-inspired, startup-grade AI learning application that transforms raw not
 
 ---
 
-## 🏗️ System Architecture
+##  System Architecture
 
 ```
 ┌──────────────────────────────────────────┐       POST /api/generate-*        ┌──────────────────────────────────────────┐
@@ -49,7 +49,7 @@ An Apple-inspired, startup-grade AI learning application that transforms raw not
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 | Layer | Technology | Description |
 |---|---|---|
@@ -63,7 +63,7 @@ An Apple-inspired, startup-grade AI learning application that transforms raw not
 
 ---
 
-## 📁 Folder Structure
+##  Folder Structure
 
 ```
 studyspark-ai/
@@ -100,7 +100,7 @@ studyspark-ai/
 
 ---
 
-## 🚀 Quick Start Guide
+##  Quick Start Guide
 
 ### Prerequisites
 - Node.js (v18 or higher)
@@ -154,7 +154,7 @@ Generates a multiple-choice quiz with explanations.
 
 ---
 
-## 🌐 Production Deployment
+##  Production Deployment
 
 ### Frontend (Vercel / Netlify)
 1. Build: `cd frontend && npm run build`
@@ -166,5 +166,5 @@ Generates a multiple-choice quiz with explanations.
 
 ---
 
-## 📄 License
+##  License
 ISC License. Built for portfolio & showcase purposes.
