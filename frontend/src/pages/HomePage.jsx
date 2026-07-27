@@ -85,7 +85,7 @@ export default function HomePage() {
           >
             {/* Small Badge */}
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full glass-pill text-xs font-bold text-primary-300 border border-primary-500/30 whitespace-nowrap shadow-sm">
-              <Sparkles className="w-3 h-3 text-primary-400 shrink-0" />
+              <Sparkles className="w-3.5 h-3.5 text-primary-400 shrink-0" />
               <span>AI STUDY PLATFORM</span>
             </div>
 
@@ -116,15 +116,17 @@ export default function HomePage() {
             ) : error ? (
               <ErrorDisplay message={error} onRetry={handleRetry} />
             ) : (
-              <GlassCard variant="strong" className="p-6 sm:p-9 space-y-7 shadow-2xl border-white/20">
-                {/* 1. Notes Textarea (Desktop 180px height, Mobile 120px) */}
+              <GlassCard variant="strong" className="p-6 sm:p-9 pb-8 sm:pb-10 space-y-7 shadow-2xl border-white/20">
+                {/* Notes Textarea (Desktop 180px height, Mobile 120px) */}
                 <div className="space-y-2">
                   <div className="flex items-center justify-between gap-2">
-                    <label htmlFor="topic" className="flex items-center gap-2 text-sm font-semibold text-white/90">
+                    <label htmlFor="topic" className="flex items-center gap-2 text-sm font-bold text-white/90">
                       <BookOpen className="w-4 h-4 text-primary-400 shrink-0" />
                       <span>Study Notes or Topic</span>
                     </label>
-                    <span className="text-xs text-white/40 font-mono shrink-0">{topic.length}/5000</span>
+                    <span className="px-2 py-0.5 rounded bg-white/10 text-white/50 text-[11px] font-mono shadow-inner shrink-0">
+                      {topic.length}/5000
+                    </span>
                   </div>
 
                   <textarea
@@ -133,11 +135,11 @@ export default function HomePage() {
                     onChange={(e) => setTopic(e.target.value)}
                     placeholder="Paste your study notes or enter a topic like 'React Hooks'..."
                     maxLength={5000}
-                    className="w-full h-[120px] sm:h-[180px] glass-input px-4 py-3 text-sm sm:text-base placeholder-white/30 resize-none font-sans leading-relaxed"
+                    className="w-full h-[120px] sm:h-[180px] glass-input px-4 py-3.5 text-sm sm:text-base placeholder-white/30 resize-none font-sans leading-relaxed"
                   />
                 </div>
 
-                {/* 2. Example Topic Chips */}
+                {/* Example Topic Chips */}
                 <div className="flex flex-wrap items-center gap-2 pt-1 border-t border-white/10">
                   <span className="text-xs text-white/40 font-medium mr-1">Examples:</span>
                   {SAMPLE_TOPICS.map((sample) => (
@@ -152,14 +154,14 @@ export default function HomePage() {
                   ))}
                 </div>
 
-                {/* 3. Settings Section (Labels on separate rows) */}
-                <div className="space-y-6 pt-2">
+                {/* Settings Section (Labels on separate rows with clean margins) */}
+                <div className="space-y-6 pt-3 border-t border-white/10">
                   {/* Difficulty Level */}
-                  <div className="space-y-2">
+                  <div className="space-y-2.5">
                     <label className="block text-xs font-bold uppercase tracking-wider text-white/70">
                       Difficulty Level
                     </label>
-                    <div className="grid grid-cols-3 gap-2 p-1.5 rounded-2xl glass border-white/10">
+                    <div className="grid grid-cols-3 gap-2 p-1.5 rounded-2xl glass border border-white/15">
                       {DIFFICULTIES.map((d) => (
                         <button
                           key={d.value}
@@ -178,11 +180,11 @@ export default function HomePage() {
                   </div>
 
                   {/* Number of Questions */}
-                  <div className="space-y-2">
+                  <div className="space-y-2.5">
                     <label className="block text-xs font-bold uppercase tracking-wider text-white/70">
                       Number of Questions
                     </label>
-                    <div className="grid grid-cols-4 gap-2 p-1.5 rounded-2xl glass border-white/10">
+                    <div className="grid grid-cols-4 gap-2 p-1.5 rounded-2xl glass border border-white/15">
                       {COUNTS.map((c) => (
                         <button
                           key={c}
@@ -201,7 +203,7 @@ export default function HomePage() {
                   </div>
                 </div>
 
-                {/* 4. Action Buttons (Desktop side-by-side, Mobile stacked) */}
+                {/* Action Buttons (Desktop side-by-side, Mobile stacked) */}
                 <div className="flex flex-col sm:flex-row gap-4 pt-4 border-t border-white/10">
                   <PremiumButton
                     variant="primary"
@@ -230,7 +232,7 @@ export default function HomePage() {
             )}
           </motion.div>
 
-          {/* 3. Feature Section (Moved below workspace with margin-top 100px, user scrolls to see) */}
+          {/* 3. Feature Section (100px top margin, distinct scrollable section) */}
           <motion.div
             initial={{ opacity: 0, y: 25 }}
             animate={{ opacity: 1, y: 0 }}

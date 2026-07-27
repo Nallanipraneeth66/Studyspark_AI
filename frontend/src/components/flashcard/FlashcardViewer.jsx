@@ -2,15 +2,23 @@ import { useEffect } from 'react';
 import { useNavigate } from 'react-router';
 import { CheckCircle2, BookmarkPlus, Layers, ArrowLeft } from 'lucide-react';
 import { useFlashcards } from '../../hooks/useFlashcards.js';
+import { useStudy } from '../../context/StudyContext.jsx';
+import { useApi } from '../../hooks/useApi.js';
+import { generateQuiz } from '../../services/api.js';
+import { validateQuizData } from '../../utils/validators.js';
 import FlashcardItem from './FlashcardItem.jsx';
 import FlashcardControls from './FlashcardControls.jsx';
 import FlashcardCompletion from './FlashcardCompletion.jsx';
 import ProgressBar from '../ui/ProgressBar.jsx';
 import PremiumButton from '../ui/PremiumButton.jsx';
 import GlassCard from '../ui/GlassCard.jsx';
+import LoadingSpinner from '../ui/LoadingSpinner.jsx';
 
 export default function FlashcardViewer({ data }) {
   const navigate = useNavigate();
+  const { studyConfig, saveQuiz } = useStudy();
+  const quizApi = useApi(generateQuiz);
+
   const {
     currentCard, currentIndex, isFlipped, totalCards, progress, stats,
     isFirst, isLast, isKnown, isReview,
@@ -48,7 +56,27 @@ export default function FlashcardViewer({ data }) {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [prev, next, flip, markKnown, markReview]);
 
+  const handleTakeQuizOnTopic = async () => {
+    const topicToUse = studyConfig?.topic || data.title || 'Study Topic';
+    const diffToUse = studyConfig?.difficulty || 'medium';
+    const countToUse = studyConfig?.count || 10;
+
+    const result = await quizApi.execute(topicToUse, diffToUse, countToUse);
+    if (result && validateQuizData(result)) {
+      saveQuiz(result, { topic: topicToUse, difficulty: diffToUse, count: countToUse });
+      navigate('/quiz');
+    }
+  };
+
   const isSessionComplete = stats.known + stats.review === totalCards && totalCards > 0;
+
+  if (quizApi.isLoading) {
+    return (
+      <div className="w-full max-w-lg mx-auto py-12">
+        <LoadingSpinner message="Generating your quiz on this topic..." />
+      </div>
+    );
+  }
 
   if (isSessionComplete && isLast) {
     return (
@@ -56,6 +84,8 @@ export default function FlashcardViewer({ data }) {
         stats={stats}
         onRestart={restart}
         onGoHome={() => navigate('/')}
+        onTakeQuiz={handleTakeQuizOnTopic}
+        isGeneratingQuiz={quizApi.isLoading}
       />
     );
   }
@@ -64,7 +94,6 @@ export default function FlashcardViewer({ data }) {
     <div className="w-full max-w-[800px] mx-auto space-y-7 flex flex-col items-center">
       {/* Top Header Row - Top Left Back Button */}
       <div className="w-full flex items-center justify-between gap-4">
-        {/* Prominent Glass Back to Home Button on Left */}
         <PremiumButton
           variant="glass"
           size="md"
