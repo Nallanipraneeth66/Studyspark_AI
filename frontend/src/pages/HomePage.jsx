@@ -76,7 +76,7 @@ export default function HomePage() {
       <div className="w-full min-h-[calc(100vh-64px)] flex flex-col items-center px-4 sm:px-6">
         <div className="w-full max-w-[1050px] mx-auto flex flex-col items-center">
 
-          {/* 1. Hero Section (Padding top 80px, compact) */}
+          {/* 1. Hero Section */}
           <motion.div
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
@@ -95,13 +95,13 @@ export default function HomePage() {
               <span className="text-white"> AI</span>
             </h1>
 
-            {/* Subtitle aligned to workspace box width */}
-            <p className="text-base sm:text-lg text-white/70 max-w-[760px] mx-auto leading-relaxed font-normal">
+            {/* Subtitle matching the exact 840px width of the study notes workspace box */}
+            <p className="text-base sm:text-lg text-white/70 max-w-[840px] mx-auto leading-relaxed font-normal">
               Transform your notes into interactive 3D flashcards and multiple-choice quizzes with live analytics.
             </p>
           </motion.div>
 
-          {/* 2. Separate AI Workspace Section Glass Card (Expanded width max-w-[840px]) */}
+          {/* 2. AI Workspace Glass Card Container (840px max width) */}
           <motion.div
             initial={{ opacity: 0, y: 25 }}
             animate={{ opacity: 1, y: 0 }}
@@ -205,7 +205,7 @@ export default function HomePage() {
                   </div>
                 </div>
 
-                {/* Action Buttons (Desktop side-by-side, Mobile stacked) */}
+                {/* Action Buttons */}
                 <div className="flex flex-col sm:flex-row gap-4 pt-4 border-t border-white/10">
                   <PremiumButton
                     variant="primary"
@@ -234,19 +234,19 @@ export default function HomePage() {
             )}
           </motion.div>
 
-          {/* 3. Feature Section (100px top margin, distinct scrollable section) */}
+          {/* 3. Feature Section Header & Grid */}
           <motion.div
             initial={{ opacity: 0, y: 25 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.3 }}
             className="w-full max-w-[920px] mx-auto mt-[100px] mb-24"
           >
-            <div className="text-center mb-8 space-y-2">
+            <div className="text-center mb-10 space-y-2">
               <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
                 Everything You Need to Master Any Subject
               </h2>
-              <p className="text-sm sm:text-base text-white/50 max-w-lg mx-auto font-normal">
-                Engineered for maximum retention and effortless study workflows.
+              <p className="text-sm sm:text-base text-white/60 max-w-xl mx-auto font-normal leading-relaxed">
+                Powerful AI tools designed for active recall, self-testing, and long-term retention.
               </p>
             </div>
             <FeatureCard />
