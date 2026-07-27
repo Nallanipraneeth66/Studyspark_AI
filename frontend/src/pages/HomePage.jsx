@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import { motion } from 'motion/react';
-import { BookOpen, Brain, Layers, Sparkles } from 'lucide-react';
+import { BookOpen, Brain, Sparkles } from 'lucide-react';
 import { useStudy } from '../context/StudyContext.jsx';
 import { useApi } from '../hooks/useApi.js';
 import { generateFlashcards, generateQuiz } from '../services/api.js';
@@ -73,37 +73,40 @@ export default function HomePage() {
 
   return (
     <PageTransition>
-      <div className="w-full min-h-[calc(100vh-100px)] flex flex-col items-center justify-center px-4 sm:px-6 py-6 sm:py-10">
-        <div className="w-full max-w-[900px] mx-auto flex flex-col items-center justify-center">
+      <div className="w-full min-h-[calc(100vh-64px)] flex flex-col items-center px-4 sm:px-6">
+        <div className="w-full max-w-[1000px] mx-auto flex flex-col items-center">
 
-          {/* Compact Centered Hero Section */}
+          {/* 1. Hero Section (Padding top 80px, compact) */}
           <motion.div
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4 }}
-            className="text-center w-full max-w-2xl mx-auto mb-8 space-y-3"
+            className="text-center w-full pt-[80px] space-y-4"
           >
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full glass-pill text-[11px] font-bold text-primary-300 border border-primary-500/30 whitespace-nowrap shadow-sm">
+            {/* Small Badge */}
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full glass-pill text-xs font-bold text-primary-300 border border-primary-500/30 whitespace-nowrap shadow-sm">
               <Sparkles className="w-3 h-3 text-primary-400 shrink-0" />
-              <span>STUDY PLATFORM</span>
+              <span>AI STUDY PLATFORM</span>
             </div>
 
-            <h1 className="text-3xl sm:text-5xl font-black tracking-tight leading-tight">
+            {/* Main Heading: Desktop 56px, Tablet 44px, Mobile 36px */}
+            <h1 className="text-[36px] sm:text-[44px] lg:text-[56px] font-black tracking-tight leading-tight">
               <span className="gradient-text">StudySpark</span>
               <span className="text-white"> AI</span>
             </h1>
 
-            <p className="text-sm sm:text-base text-white/60 max-w-xl mx-auto leading-normal font-normal">
-              Transform notes into interactive 3D flashcards and quizzes with live analytics.
+            {/* Subtitle max-width 650px */}
+            <p className="text-base sm:text-lg text-white/60 max-w-[650px] mx-auto leading-relaxed font-normal">
+              Transform your notes into interactive 3D flashcards and multiple-choice quizzes with live analytics.
             </p>
           </motion.div>
 
-          {/* AI Workspace Container (Not a form, a sleek workspace) */}
+          {/* 2. Separate AI Workspace Section Glass Card */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 25 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, delay: 0.1 }}
-            className="w-full max-w-[740px] mx-auto"
+            transition={{ duration: 0.4, delay: 0.15 }}
+            className="w-full max-w-[760px] mx-auto mt-12 sm:mt-16"
           >
             {isLoading ? (
               <LoadingSpinner
@@ -113,60 +116,58 @@ export default function HomePage() {
             ) : error ? (
               <ErrorDisplay message={error} onRetry={handleRetry} />
             ) : (
-              <GlassCard variant="strong" className="p-5 sm:p-7 space-y-5 shadow-2xl border-white/15">
-                {/* Notes Input Area */}
+              <GlassCard variant="strong" className="p-6 sm:p-9 space-y-7 shadow-2xl border-white/20">
+                {/* 1. Notes Textarea (Desktop 180px height, Mobile 120px) */}
                 <div className="space-y-2">
                   <div className="flex items-center justify-between gap-2">
-                    <label htmlFor="topic" className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-white/80">
-                      <BookOpen className="w-3.5 h-3.5 text-primary-400 shrink-0" />
+                    <label htmlFor="topic" className="flex items-center gap-2 text-sm font-semibold text-white/90">
+                      <BookOpen className="w-4 h-4 text-primary-400 shrink-0" />
                       <span>Study Notes or Topic</span>
                     </label>
-                    <span className="text-[11px] text-white/40 font-mono shrink-0">{topic.length}/5000</span>
+                    <span className="text-xs text-white/40 font-mono shrink-0">{topic.length}/5000</span>
                   </div>
 
                   <textarea
                     id="topic"
                     value={topic}
                     onChange={(e) => setTopic(e.target.value)}
-                    placeholder="Paste your notes or enter a topic like 'React Hooks'..."
-                    rows={4}
+                    placeholder="Paste your study notes or enter a topic like 'React Hooks'..."
                     maxLength={5000}
-                    className="w-full glass-input px-4 py-3 text-sm placeholder-white/30 resize-none font-sans leading-relaxed"
+                    className="w-full h-[120px] sm:h-[180px] glass-input px-4 py-3 text-sm sm:text-base placeholder-white/30 resize-none font-sans leading-relaxed"
                   />
-
-                  {/* Sample Chips */}
-                  <div className="flex flex-wrap items-center gap-1.5 pt-1">
-                    <span className="text-[11px] text-white/40 font-medium mr-1">Examples:</span>
-                    {SAMPLE_TOPICS.map((sample) => (
-                      <button
-                        key={sample}
-                        type="button"
-                        onClick={() => setTopic(sample)}
-                        className="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-white/5 hover:bg-white/15 text-white/70 hover:text-white border border-white/10 transition-colors cursor-pointer"
-                      >
-                        {sample}
-                      </button>
-                    ))}
-                  </div>
                 </div>
 
-                {/* Option Controls Grid */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {/* Difficulty */}
-                  <div className="space-y-1.5">
-                    <label className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-white/50">
-                      <Brain className="w-3 h-3 text-purple-400 shrink-0" />
-                      <span>Difficulty</span>
+                {/* 2. Example Topic Chips */}
+                <div className="flex flex-wrap items-center gap-2 pt-1 border-t border-white/10">
+                  <span className="text-xs text-white/40 font-medium mr-1">Examples:</span>
+                  {SAMPLE_TOPICS.map((sample) => (
+                    <button
+                      key={sample}
+                      type="button"
+                      onClick={() => setTopic(sample)}
+                      className="px-3 py-1 rounded-full text-xs font-medium bg-white/5 hover:bg-white/15 text-white/70 hover:text-white border border-white/10 transition-colors cursor-pointer"
+                    >
+                      {sample}
+                    </button>
+                  ))}
+                </div>
+
+                {/* 3. Settings Section (Labels on separate rows) */}
+                <div className="space-y-6 pt-2">
+                  {/* Difficulty Level */}
+                  <div className="space-y-2">
+                    <label className="block text-xs font-bold uppercase tracking-wider text-white/70">
+                      Difficulty Level
                     </label>
-                    <div className="grid grid-cols-3 gap-1 p-1 rounded-xl glass border-white/10">
+                    <div className="grid grid-cols-3 gap-2 p-1.5 rounded-2xl glass border-white/10">
                       {DIFFICULTIES.map((d) => (
                         <button
                           key={d.value}
                           type="button"
                           onClick={() => setDifficulty(d.value)}
-                          className={`py-1.5 px-2 rounded-lg text-xs font-bold transition-all cursor-pointer text-center ${
+                          className={`py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer text-center ${
                             difficulty === d.value
-                              ? 'bg-gradient-to-r from-primary-500 to-purple-600 text-white shadow-sm'
+                              ? 'bg-gradient-to-r from-primary-500 to-purple-600 text-white shadow-md'
                               : 'text-white/60 hover:text-white hover:bg-white/10'
                           }`}
                         >
@@ -176,21 +177,20 @@ export default function HomePage() {
                     </div>
                   </div>
 
-                  {/* Item Count */}
-                  <div className="space-y-1.5">
-                    <label className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-white/50">
-                      <Layers className="w-3 h-3 text-accent-400 shrink-0" />
-                      <span>Items Count</span>
+                  {/* Number of Questions */}
+                  <div className="space-y-2">
+                    <label className="block text-xs font-bold uppercase tracking-wider text-white/70">
+                      Number of Questions
                     </label>
-                    <div className="grid grid-cols-4 gap-1 p-1 rounded-xl glass border-white/10">
+                    <div className="grid grid-cols-4 gap-2 p-1.5 rounded-2xl glass border-white/10">
                       {COUNTS.map((c) => (
                         <button
                           key={c}
                           type="button"
                           onClick={() => setCount(c)}
-                          className={`py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer text-center ${
+                          className={`py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer text-center ${
                             count === c
-                              ? 'bg-gradient-to-r from-accent-500 to-primary-600 text-white shadow-sm'
+                              ? 'bg-gradient-to-r from-accent-500 to-primary-600 text-white shadow-md'
                               : 'text-white/60 hover:text-white hover:bg-white/10'
                           }`}
                         >
@@ -201,13 +201,13 @@ export default function HomePage() {
                   </div>
                 </div>
 
-                {/* Clear Button Hierarchy: Primary Gradient vs Secondary Glass */}
-                <div className="flex flex-col sm:flex-row gap-3 pt-2">
+                {/* 4. Action Buttons (Desktop side-by-side, Mobile stacked) */}
+                <div className="flex flex-col sm:flex-row gap-4 pt-4 border-t border-white/10">
                   <PremiumButton
                     variant="primary"
-                    size="md"
+                    size="lg"
                     fullWidth
-                    className="flex-1 text-sm py-3 font-bold shadow-lg shadow-primary-500/25"
+                    className="flex-1 text-sm sm:text-base py-3.5 font-bold shadow-lg shadow-primary-500/25"
                     onClick={() => handleGenerate('flashcards')}
                     disabled={!topic.trim()}
                     icon={BookOpen}
@@ -216,9 +216,9 @@ export default function HomePage() {
                   </PremiumButton>
                   <PremiumButton
                     variant="secondary"
-                    size="md"
+                    size="lg"
                     fullWidth
-                    className="flex-1 text-sm py-3 font-bold"
+                    className="flex-1 text-sm sm:text-base py-3.5 font-bold"
                     onClick={() => handleGenerate('quiz')}
                     disabled={!topic.trim()}
                     icon={Brain}
@@ -230,20 +230,28 @@ export default function HomePage() {
             )}
           </motion.div>
 
-          {/* Generous Whitespace Before Compact Feature Cards */}
+          {/* 3. Feature Section (Moved below workspace with margin-top 100px, user scrolls to see) */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 25 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, delay: 0.2 }}
-            className="w-full max-w-[860px] mx-auto mt-14 sm:mt-20"
+            transition={{ duration: 0.5, delay: 0.3 }}
+            className="w-full max-w-[900px] mx-auto mt-[100px] mb-24"
           >
+            <div className="text-center mb-8 space-y-2">
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+                Everything You Need to Master Any Subject
+              </h2>
+              <p className="text-sm text-white/50 max-w-lg mx-auto font-normal">
+                Engineered for maximum retention and effortless study workflows.
+              </p>
+            </div>
             <FeatureCard />
           </motion.div>
 
           {/* Footer */}
-          <footer className="text-center text-white/30 text-[11px] pt-8 space-y-0.5">
-            <p>StudySpark Platform • Modern Learning Interface</p>
-            <p>© 2026 StudySpark. All rights reserved.</p>
+          <footer className="text-center text-white/30 text-xs pb-12 space-y-1">
+            <p>StudySpark Platform • Apple Landing Page Architecture</p>
+            <p>© 2026 StudySpark AI. All rights reserved.</p>
           </footer>
         </div>
       </div>

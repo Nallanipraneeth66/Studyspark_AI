@@ -30,16 +30,18 @@ const FEATURES = [
 
 export default function FeatureCard() {
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full">
+    <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 w-full">
       {FEATURES.map((f, i) => {
         const Icon = f.icon;
         return (
-          <GlassCard key={i} hover className="p-4 sm:p-5 space-y-2.5 border-white/10">
-            <div className={`w-9 h-9 rounded-lg bg-gradient-to-br ${f.color} border border-white/10 flex items-center justify-center shrink-0`}>
-              <Icon className="w-4.5 h-4.5" />
+          <GlassCard key={i} hover className="max-h-[160px] min-h-[140px] p-5 sm:p-6 space-y-3 border-white/12 flex flex-col justify-between">
+            <div className="flex items-center gap-3">
+              <div className={`w-9 h-9 rounded-xl bg-gradient-to-br ${f.color} border border-white/10 flex items-center justify-center shrink-0`}>
+                <Icon className="w-4.5 h-4.5" />
+              </div>
+              <h4 className="text-base font-bold text-white tracking-tight">{f.title}</h4>
             </div>
-            <h4 className="text-base font-bold text-white tracking-tight">{f.title}</h4>
-            <p className="text-xs text-white/60 leading-relaxed font-normal">{f.description}</p>
+            <p className="text-xs sm:text-sm text-white/60 leading-relaxed font-normal">{f.description}</p>
           </GlassCard>
         );
       })}

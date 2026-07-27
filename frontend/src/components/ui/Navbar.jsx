@@ -20,8 +20,8 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="sticky top-3 z-40 w-full px-4">
-        <div className="max-w-[1000px] w-full mx-auto px-5 py-3 rounded-full glass border-white/15 backdrop-blur-xl bg-[#060919]/70 shadow-2xl flex items-center justify-between">
+      <header className="sticky top-0 z-40 w-full h-[64px] px-4 backdrop-blur-xl bg-[#040612]/80 border-b border-white/10 flex items-center shadow-lg">
+        <div className="max-w-[1100px] w-full mx-auto flex items-center justify-between">
           {/* Brand Logo */}
           <div
             onClick={() => navigate('/')}
@@ -41,15 +41,15 @@ export default function Navbar() {
             </div>
           </div>
 
-          {/* Action Controls */}
-          <div className="flex items-center gap-2">
+          {/* Action Navigation */}
+          <div className="flex items-center gap-2.5">
             {location.pathname !== '/' && (
               <PremiumButton variant="ghost" size="sm" onClick={() => navigate('/')}>
                 New Study
               </PremiumButton>
             )}
 
-            {/* Quick Mute Toggle */}
+            {/* Quick Mute Button */}
             <button
               onClick={handleToggleMute}
               className={`p-2 rounded-full glass hover:bg-white/15 transition-all cursor-pointer ${
