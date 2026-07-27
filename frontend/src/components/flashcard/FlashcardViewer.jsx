@@ -6,7 +6,7 @@ import FlashcardItem from './FlashcardItem.jsx';
 import FlashcardControls from './FlashcardControls.jsx';
 import FlashcardCompletion from './FlashcardCompletion.jsx';
 import ProgressBar from '../ui/ProgressBar.jsx';
-import GlassButton from '../ui/GlassButton.jsx';
+import PremiumButton from '../ui/PremiumButton.jsx';
 import GlassCard from '../ui/GlassCard.jsx';
 
 export default function FlashcardViewer({ data }) {
@@ -61,38 +61,46 @@ export default function FlashcardViewer({ data }) {
   }
 
   return (
-    <div className="space-y-6 max-w-3xl mx-auto">
-      {/* Top Header */}
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-        <GlassButton variant="ghost" size="sm" onClick={() => navigate('/')} icon={ArrowLeft}>
+    <div className="w-full max-w-[800px] mx-auto space-y-7 flex flex-col items-center">
+      {/* Top Header Row - Top Left Back Button */}
+      <div className="w-full flex items-center justify-between gap-4">
+        {/* Prominent Glass Back to Home Button on Left */}
+        <PremiumButton
+          variant="glass"
+          size="md"
+          className="px-5 py-2.5 font-bold text-sm text-white hover:text-white border-white/20 hover:border-primary-400/50 shadow-md"
+          onClick={() => navigate('/')}
+          icon={ArrowLeft}
+        >
           Back to Home
-        </GlassButton>
+        </PremiumButton>
 
+        {/* Card Counter & Badges */}
         <div className="flex items-center gap-3">
-          <div className="px-3 py-1 rounded-full glass text-xs font-semibold text-white/80 flex items-center gap-1.5 border-white/10">
-            <Layers className="w-3.5 h-3.5 text-primary-400" />
+          <div className="px-4 py-2 rounded-full glass-pill text-xs sm:text-sm font-bold text-white/90 flex items-center gap-2 border-white/15 shadow-md">
+            <Layers className="w-4 h-4 text-primary-400" />
             <span>Card {currentIndex + 1} of {totalCards}</span>
           </div>
 
           {stats.known > 0 && (
-            <div className="px-3 py-1 rounded-full glass-pill text-xs font-semibold text-emerald-300 border-emerald-500/30 flex items-center gap-1">
-              <CheckCircle2 className="w-3.5 h-3.5" />
+            <div className="px-3.5 py-1.5 rounded-full glass-pill text-xs sm:text-sm font-bold text-emerald-300 border-emerald-500/30 flex items-center gap-1.5 shadow-md">
+              <CheckCircle2 className="w-4 h-4 text-emerald-400" />
               <span>{stats.known}</span>
             </div>
           )}
 
           {stats.review > 0 && (
-            <div className="px-3 py-1 rounded-full glass-pill text-xs font-semibold text-amber-300 border-amber-500/30 flex items-center gap-1">
-              <BookmarkPlus className="w-3.5 h-3.5" />
+            <div className="px-3.5 py-1.5 rounded-full glass-pill text-xs sm:text-sm font-bold text-amber-300 border-amber-500/30 flex items-center gap-1.5 shadow-md">
+              <BookmarkPlus className="w-4 h-4 text-amber-400" />
               <span>{stats.review}</span>
             </div>
           )}
         </div>
       </div>
 
-      {/* Title */}
-      <div className="text-center">
-        <h1 className="text-2xl sm:text-4xl font-extrabold gradient-text">{data.title}</h1>
+      {/* Deck Title */}
+      <div className="w-full text-left space-y-1">
+        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight gradient-text">{data.title}</h1>
       </div>
 
       {/* Progress Bar */}
@@ -107,7 +115,7 @@ export default function FlashcardViewer({ data }) {
         isReview={isReview}
       />
 
-      {/* Controls */}
+      {/* Action Controls */}
       <FlashcardControls
         onPrev={prev}
         onNext={next}
@@ -121,15 +129,15 @@ export default function FlashcardViewer({ data }) {
         isReview={isReview}
       />
 
-      {/* Keyboard Shortcut Hint */}
-      <GlassCard variant="subtle" className="p-3 text-center text-xs text-white/40 space-x-3">
-        <span><kbd className="px-1.5 py-0.5 rounded bg-white/10 text-white/70">←</kbd> <kbd className="px-1.5 py-0.5 rounded bg-white/10 text-white/70">→</kbd> Navigate</span>
+      {/* Keyboard Shortcut Hint Bar */}
+      <GlassCard variant="subtle" className="w-full p-4 text-center text-sm font-medium text-white/70 space-x-3">
+        <span><kbd className="px-2 py-0.5 rounded bg-white/10 text-white font-bold">←</kbd> <kbd className="px-2 py-0.5 rounded bg-white/10 text-white font-bold">→</kbd> Navigate</span>
         <span>•</span>
-        <span><kbd className="px-1.5 py-0.5 rounded bg-white/10 text-white/70">Space</kbd> Flip</span>
+        <span><kbd className="px-2 py-0.5 rounded bg-white/10 text-white font-bold">Space</kbd> Flip</span>
         <span>•</span>
-        <span><kbd className="px-1.5 py-0.5 rounded bg-white/10 text-white/70">K</kbd> Known</span>
+        <span><kbd className="px-2 py-0.5 rounded bg-white/10 text-white font-bold">K</kbd> Known</span>
         <span>•</span>
-        <span><kbd className="px-1.5 py-0.5 rounded bg-white/10 text-white/70">R</kbd> Review</span>
+        <span><kbd className="px-2 py-0.5 rounded bg-white/10 text-white font-bold">R</kbd> Review</span>
       </GlassCard>
     </div>
   );

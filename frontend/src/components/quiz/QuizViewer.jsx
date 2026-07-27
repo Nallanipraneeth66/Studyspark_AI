@@ -56,27 +56,28 @@ export default function QuizViewer({ data }) {
 
   return (
     <div className="w-full max-w-[760px] mx-auto flex flex-col items-center justify-center space-y-7">
-      {/* Top Header Row */}
+      {/* Top Header Row - Top Left Glass Back Button */}
       <div className="w-full flex items-center justify-between gap-4">
+        {/* Prominent Glass Back to Home Button on Left */}
         <PremiumButton
-          variant="secondary"
+          variant="glass"
           size="md"
-          className="font-bold text-sm px-4 py-2.5 shadow-md"
+          className="px-5 py-2.5 font-bold text-sm text-white hover:text-white border-white/20 hover:border-primary-400/50 shadow-md"
           onClick={() => navigate('/')}
           icon={ArrowLeft}
         >
-          Back Home
+          Back to Home
         </PremiumButton>
 
         <div className="flex items-center gap-3">
           {/* Live Timer Pill */}
-          <div className="px-4 py-2 rounded-full glass-pill text-sm font-bold text-primary-300 border-primary-500/30 flex items-center gap-2 shadow-md">
+          <div className="px-4 py-2 rounded-full glass-pill text-xs sm:text-sm font-bold text-primary-300 border-primary-500/30 flex items-center gap-2 shadow-md">
             <Clock className="w-4 h-4 text-primary-400 animate-pulse" />
             <span>{formattedTimer}</span>
           </div>
 
           {/* Current Score Pill */}
-          <div className="px-4 py-2 rounded-full glass-pill text-sm font-bold text-emerald-300 border-emerald-500/30 flex items-center gap-2 shadow-md">
+          <div className="px-4 py-2 rounded-full glass-pill text-xs sm:text-sm font-bold text-emerald-300 border-emerald-500/30 flex items-center gap-2 shadow-md">
             <CheckCircle2 className="w-4 h-4 text-emerald-400" />
             <span>{score.correct} Correct</span>
           </div>
@@ -102,18 +103,18 @@ export default function QuizViewer({ data }) {
         onSelectAnswer={selectAnswer}
       />
 
-      {/* Next Question / See Results Button */}
+      {/* Next Question / See Results Large CTA Button */}
       {showExplanation && (
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="w-full flex justify-end pt-2"
+          className="w-full flex justify-center pt-2"
         >
           <PremiumButton
             variant="primary"
             size="lg"
             fullWidth
-            className="text-base font-bold py-3.5 px-8"
+            className="text-base sm:text-lg font-bold py-4 px-9 shadow-xl shadow-primary-500/30"
             onClick={nextQuestion}
             icon={ArrowRight}
           >

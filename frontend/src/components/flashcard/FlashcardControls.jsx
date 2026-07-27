@@ -1,72 +1,74 @@
 import { ChevronLeft, ChevronRight, Check, BookmarkPlus, Shuffle, RotateCcw } from 'lucide-react';
-import GlassButton from '../ui/GlassButton.jsx';
+import PremiumButton from '../ui/PremiumButton.jsx';
 
 export default function FlashcardControls({
   onPrev, onNext, onMarkKnown, onMarkReview, onShuffle, onRestart,
   isFirst, isLast, isKnown, isReview,
 }) {
   return (
-    <div className="space-y-4 max-w-xl mx-auto">
-      {/* Primary Navigation */}
+    <div className="space-y-4 w-full max-w-2xl mx-auto">
+      {/* Primary Navigation Buttons */}
       <div className="flex items-center justify-between gap-4">
-        <GlassButton
-          variant="secondary"
+        <PremiumButton
+          variant="glass"
           size="md"
+          className="flex-1 text-sm sm:text-base font-bold py-3.5"
           onClick={onPrev}
           disabled={isFirst}
           icon={ChevronLeft}
         >
           Previous
-        </GlassButton>
+        </PremiumButton>
 
-        <GlassButton
+        <PremiumButton
           variant="primary"
           size="md"
+          className="flex-1 text-sm sm:text-base font-bold py-3.5 shadow-lg shadow-primary-500/25"
           onClick={onNext}
           disabled={isLast}
           icon={ChevronRight}
         >
-          Next
-        </GlassButton>
+          Next Card
+        </PremiumButton>
       </div>
 
-      {/* Action Buttons */}
-      <div className="flex items-center justify-center gap-2.5 flex-wrap pt-2">
-        <GlassButton
-          variant={isKnown ? 'success' : 'secondary'}
+      {/* Action Toolbar */}
+      <div className="flex items-center justify-center gap-3 flex-wrap pt-2">
+        <PremiumButton
+          variant={isKnown ? 'success' : 'glass'}
           size="sm"
           onClick={onMarkKnown}
           icon={Check}
         >
           {isKnown ? 'Known ✓' : 'Mark Known'}
-        </GlassButton>
+        </PremiumButton>
 
-        <GlassButton
-          variant={isReview ? 'danger' : 'secondary'}
+        <PremiumButton
+          variant={isReview ? 'danger' : 'glass'}
           size="sm"
           onClick={onMarkReview}
           icon={BookmarkPlus}
         >
           {isReview ? 'Review ✓' : 'Review Later'}
-        </GlassButton>
+        </PremiumButton>
 
-        <GlassButton
-          variant="ghost"
+        <PremiumButton
+          variant="secondary"
           size="sm"
           onClick={onShuffle}
           icon={Shuffle}
         >
           Shuffle
-        </GlassButton>
+        </PremiumButton>
 
-        <GlassButton
+        <PremiumButton
           variant="ghost"
           size="sm"
           onClick={onRestart}
           icon={RotateCcw}
         >
           Restart
-        </GlassButton>
+        </PremiumButton>
       </div>
     </div>
   );
